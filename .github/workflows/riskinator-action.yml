@@ -1,0 +1,20 @@
+# Spike S4 step 7: calls the action directly, without the reusable workflow.
+name: riskinator-action
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: toro-fast-CHI/gate-spike@f0aab06c122b6ca229059d45c3244757536b938f
+        with:
+          identity: riskinator-action
+          check-name: riskinator-action
