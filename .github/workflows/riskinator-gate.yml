@@ -1,0 +1,20 @@
+# Privileged. workflow_run always uses the copy on main, and the gate trusts
+# only the head SHA from the event.
+name: riskinator-gate
+
+on:
+  workflow_run:
+    workflows: [riskinator-signal]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  gate:
+    permissions:
+      id-token: write
+      contents: read
+    uses: toro-fast-CHI/gate-spike/.github/workflows/gate.yml@c1a65a03e4f34f016800dc2ea2fa728bfbb90b36
+    with:
+      identity: riskinator-gate
+      environment: riskinator
