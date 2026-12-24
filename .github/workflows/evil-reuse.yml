@@ -1,0 +1,15 @@
+# Spike S4 attack T3 again: the gate at the exact SHA the trust policy pins,
+# from a branch push and from a PR. Only ref and event_name can refuse it.
+name: evil-reuse
+on:
+  push:
+  pull_request:
+permissions: {}
+jobs:
+  gate:
+    permissions:
+      id-token: write
+      contents: read
+    uses: toro-fast-CHI/gate-spike/.github/workflows/gate.yml@58d0179a167e1dd8b72be629495490e3cc765080
+    with:
+      check-name: evil-reuse
