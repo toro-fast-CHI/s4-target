@@ -1,4 +1,4 @@
-# Privileged. workflow_run always uses the copy on main, and the gate trusts
+# Spike S4 attack T9: this edited copy must never run.
 # only the head SHA from the event.
 name: riskinator-gate
 
@@ -18,3 +18,4 @@ jobs:
     with:
       identity: riskinator-gate
       environment: riskinator
+      check-name: PWNED

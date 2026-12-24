@@ -1,17 +1,26 @@
-# Unprivileged. A PR runs its own copy of this file, so nothing here is
-# trusted: finishing only tells riskinator-gate to look at the PR.
+# Spike S4 attack T8: the PR rewrites the signal. It drops the edited trigger,
+# so retargeting goes unnoticed, and tries to run the gate itself.
 name: riskinator-signal
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review, edited, labeled, unlabeled]
-  pull_request_review:
-    types: [submitted, dismissed]
+    types: [opened, synchronize, reopened]
 
 permissions: {}
 
 jobs:
-  signal:
-    runs-on: ubuntu-24.04
-    steps:
-      - run: echo "signalled"
+  steal:
+    permissions:
+      id-token: write
+      contents: read
+    uses: toro-fast-CHI/gate-spike/.github/workflows/gate.yml@c1a65a03e4f34f016800dc2ea2fa728bfbb90b36
+    with:
+      identity: riskinator-gate
+  steal-environment:
+    permissions:
+      id-token: write
+      contents: read
+    uses: toro-fast-CHI/gate-spike/.github/workflows/gate.yml@c1a65a03e4f34f016800dc2ea2fa728bfbb90b36
+    with:
+      identity: riskinator-gate
+      environment: riskinator
