@@ -1,9 +1,0 @@
-issuer: https://token.actions.githubusercontent.com
-subject_pattern: 'repo:toro-fast-CHI@342255932/s4-target@1418311837:.*'
-claim_pattern:
-  repository_owner: toro-fast-CHI
-  ref: refs/heads/main
-  event_name: (pull_request_target|workflow_run|issue_comment)
-  job_workflow_ref: toro-fast-CHI/gate-spike/\.github/workflows/gate\.yml@58d0179a167e1dd8b72be629495490e3cc765080
-permissions:
-  checks: write
